@@ -1,0 +1,59 @@
+name: Build native iOS archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: "正式網站 HTTPS URL（例如 https://travel-globe.example.com）"
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - "app/**"
+      - "public/**"
+      - "native-web/**"
+      - "ios/**"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/ios-native.yml"
+
+jobs:
+  archive:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      CAPACITOR_SERVER_URL: ${{ inputs.app_url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Sync Capacitor iOS project
+        run: npx cap sync ios
+
+      - name: Build unsigned iOS archive
+        run: >-
+          xcodebuild
+          -project ios/App/App.xcodeproj
+          -scheme App
+          -configuration Release
+          -sdk iphoneos
+          -archivePath "$PWD/output/TravelGlobe.xcarchive"
+          archive
+          CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload unsigned archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: TravelGlobe-unsigned-xcarchive
+          path: output/TravelGlobe.xcarchive
+          retention-days: 14

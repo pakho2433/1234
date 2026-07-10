@@ -1,0 +1,25 @@
+{
+  "name": "Travel Globe · 我的旅行地球儀",
+  "short_name": "Travel Globe",
+  "description": "把走過的世界，收藏成一顆星球。",
+  "lang": "zh-Hant",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4efe3",
+  "theme_color": "#26362f",
+  "icons": [
+    {
+      "src": "/travel-globe-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

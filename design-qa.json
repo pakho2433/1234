@@ -1,0 +1,25 @@
+{
+  "directions": [
+    { "name": "Vintage stamp", "summary": "Paper travel-stamp icon with high-detail linework." },
+    { "name": "Map pin", "summary": "Single rust-red pin on a minimal forest field." },
+    { "name": "Selected globe", "summary": "Forest-green app tile with a sage globe and rust-red destination pin." }
+  ],
+  "selectedDirection": "Selected globe",
+  "formats": ["180x180 iOS home-screen icon", "scalable SVG manifest icon"],
+  "reviewRounds": [
+    { "round": "composition and typography", "result": "Globe remains the single focal element; no tiny text is used in the icon." },
+    { "round": "mobile and export", "result": "Inspected the 180px PNG; high contrast and distinct red pin remain legible at app-icon scale." }
+  ],
+  "phonePreviewChecked": true,
+  "criticalFailure": false,
+  "scores": {
+    "messageHierarchy": 14,
+    "heroConcept": 18,
+    "composition": 14,
+    "typography": 15,
+    "colorContrast": 10,
+    "cta": 9,
+    "mobileLegibility": 10,
+    "craftExport": 5
+  }
+}
