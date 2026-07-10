@@ -109,6 +109,14 @@ App Store submission require an Apple Developer account and signing credentials.
 
 Current production site: <https://travel-globe-delta.vercel.app>
 
+### Install on a personal iPhone from Windows
+
+The workflow also uploads `TravelGlobe-Windows-sideload-IPA`. Download and
+extract that artifact, then use a Windows sideloading tool such as AltServer or
+Sideloadly to sign the IPA with a free Apple Account and install it on the
+connected iPhone. Free Apple Account signatures expire after 7 days and need to
+be refreshed from the Windows computer.
+
 ## Learn More
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)

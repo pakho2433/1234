@@ -52,9 +52,26 @@ jobs:
           archive
           CODE_SIGNING_ALLOWED=NO
 
+      - name: Package IPA for Windows sideloading
+        shell: bash
+        run: |
+          APP_PATH="$PWD/output/TravelGlobe.xcarchive/Products/Applications/App.app"
+          test -d "$APP_PATH"
+          mkdir -p "$PWD/output/Payload"
+          cp -R "$APP_PATH" "$PWD/output/Payload/App.app"
+          cd "$PWD/output"
+          /usr/bin/zip -qry TravelGlobe-unsigned.ipa Payload
+
       - name: Upload unsigned archive
         uses: actions/upload-artifact@v4
         with:
           name: TravelGlobe-unsigned-xcarchive
           path: output/TravelGlobe.xcarchive
+          retention-days: 14
+
+      - name: Upload IPA for Windows sideloading
+        uses: actions/upload-artifact@v4
+        with:
+          name: TravelGlobe-Windows-sideload-IPA
+          path: output/TravelGlobe-unsigned.ipa
           retention-days: 14
