@@ -1,18 +1,17 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
-const remoteUrl = process.env.CAPACITOR_SERVER_URL?.trim();
+const remoteUrl =
+  process.env.CAPACITOR_SERVER_URL?.trim() ||
+  "https://travel-globe-delta.vercel.app";
 
 const config: CapacitorConfig = {
   appId: "com.pakho2433.travelglobe",
   appName: "Travel Globe",
   webDir: "native-web",
-  bundledWebRuntime: false,
-  server: remoteUrl
-    ? {
-        url: remoteUrl,
-        cleartext: false,
-      }
-    : undefined,
+  server: {
+    url: remoteUrl,
+    cleartext: false,
+  },
   ios: {
     contentInset: "always",
     scrollEnabled: true,

@@ -6,6 +6,7 @@ on:
       app_url:
         description: "正式網站 HTTPS URL（例如 https://travel-globe.example.com）"
         required: true
+        default: "https://travel-globe-delta.vercel.app"
         type: string
   pull_request:
     paths:

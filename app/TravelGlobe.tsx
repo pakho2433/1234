@@ -36,9 +36,7 @@ export default function TravelGlobe({
       bearing: 0,
       maxZoom: 18,
       maxPitch: 85,
-      attributionControl: true,
       cooperativeGestures: false,
-      antialias: true,
     });
 
     mapRef.current = map;
